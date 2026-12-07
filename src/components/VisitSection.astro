@@ -1,0 +1,76 @@
+---
+import { AMENITIES, RESTAURANT } from "../data/restaurant";
+---
+
+<section class="section section-sand" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-info">
+      <span class="eyebrow">Visit Casa Brasas</span>
+      <h2 class="section-title">Find Us on Hershberger Road</h2>
+      <p class="section-intro">
+        Cozy indoor seating, a full bar with live sports, and a dog-friendly outdoor patio right in Northwest Roanoke.
+      </p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <h3>Address</h3>
+            <p>{RESTAURANT.street}<br/>{RESTAURANT.city}, {RESTAURANT.state} {RESTAURANT.zip}</p>
+            <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer" class="text-link">Open in Google Maps →</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <div>
+            <h3>Phone &amp; Reservations</h3>
+            <p><a href={RESTAURANT.phoneHref} class="phone-large">{RESTAURANT.phoneDisplay}</a></p>
+            <span class="contact-hint">Planning a group of 5+ or takeout? Give us a call!</span>
+          </div>
+        </div>
+
+        <div class="contact-card hours-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div>
+            <h3>Hours &amp; Weekend Specials</h3>
+            <p>Please call <strong>{RESTAURANT.phoneDisplay}</strong> or check our Google Business Profile for today's live dining hours and weekend <em>al carbón</em> availability.</p>
+            <span class="contact-hint">Free on-site parking · Tip for low vehicles: use the secondary entrance on the U-Haul side.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="amenities-wrap">
+        <h3>Dining Options &amp; Amenities</h3>
+        <ul class="amenities-list">
+          {AMENITIES.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="visit-map-wrap">
+      <div class="map-card" style="position: relative; isolation: isolate; overflow: hidden;">
+        <iframe
+          title={`Casa Brasas Location Map — ${RESTAURANT.fullAddress}`}
+          src={RESTAURANT.osmEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+      <div class="map-footer-bar">
+        <div>
+          <strong>{RESTAURANT.name}</strong>
+          <span>{RESTAURANT.fullAddress}</span>
+        </div>
+        <a href={RESTAURANT.directionsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Start Directions</a>
+      </div>
+    </div>
+  </div>
+</section>

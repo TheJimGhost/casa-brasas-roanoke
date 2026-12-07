@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import { RESTAURANT, RESTAURANT_IMAGES } from "../data/restaurant";
+---
+
+<section class="section section-dark ember-band" id="weekends">
+  <div class="container weekend-grid">
+    <div class="weekend-copy reveal">
+      <span class="eyebrow eyebrow-gold">The Heart of "Brasas"</span>
+      <h2 class="section-title light">Weekend Charcoal Fire &amp; Traditional Stews</h2>
+      <p class="lead-light">
+        In Spanish, <em>brasas</em> means glowing live embers — and every weekend, we fire up the charcoal grill for smoky <strong>Pollo al Carbón</strong>, <strong>Costillas al Carbón</strong>, and family-sized <strong>Parrilladas</strong>, alongside steaming bowls of rich red <strong>Pozole</strong> and <strong>Caldo de Res</strong>.
+      </p>
+      <ul class="ember-list">
+        <li>
+          <span class="ember-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Hand-Pressed Tortillas &amp; Homemade Beans</strong>
+            <span>Served hot off the comal with every weekend chargrilled platter.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ember-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Parrillada Familiar ($130)</strong>
+            <span>Whole charbroiled chicken, ribs, sausages, grilled steak, and all the fixings for the whole table.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ember-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Authentic Red Pozole ($15.50)</strong>
+            <span>Served with fresh radishes, diced avocado, lime, cilantro, onion, oregano, and tostadas.</span>
+          </div>
+        </li>
+      </ul>
+      <a href={RESTAURANT.phoneHref} class="btn btn-primary">Call Ahead for Weekend Platters</a>
+    </div>
+
+    <div class="weekend-photos reveal">
+      <figure class="photo-card main-card">
+        <Image
+          src={RESTAURANT_IMAGES.grilledSteak}
+          alt="Flame-grilled steak topped with caramelized onions and roasted jalapeño with rice and fresh pico de gallo"
+          widths={[480, 800]}
+          sizes="(max-width: 900px) 100vw, 45vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <figcaption>Flame-Grilled Carne Asada</figcaption>
+      </figure>
+      <figure class="photo-card offset-card">
+        <Image
+          src={RESTAURANT_IMAGES.pozole}
+          alt="Steaming bowl of traditional red pork pozole served with radishes, avocado, lime, onion, cilantro, and oregano"
+          widths={[420, 680]}
+          sizes="(max-width: 900px) 80vw, 32vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <figcaption>Weekend Red Pozole</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

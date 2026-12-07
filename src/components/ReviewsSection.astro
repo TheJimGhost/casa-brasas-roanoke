@@ -1,0 +1,48 @@
+---
+import { RESTAURANT, REVIEWS } from "../data/restaurant";
+---
+
+<section class="section section-dark reviews-section" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <span class="eyebrow eyebrow-gold">Verified Google Business Profile</span>
+        <h2 class="section-title light">Loved by Roanoke Diners</h2>
+      </div>
+
+      <div class="google-score-card">
+        <div class="g-score-left">
+          <span class="g-score-num">{RESTAURANT.rating}</span>
+          <div>
+            <div class="stars large" aria-label={`${RESTAURANT.rating} out of 5 stars`}>★★★★★</div>
+            <span class="g-score-sub">Based on {RESTAURANT.reviewCount} Google Reviews</span>
+          </div>
+        </div>
+        <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+          Read on Google
+        </a>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEWS.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <div class="reviewer-avatar">{review.initials}</div>
+              <div>
+                <h3>{review.name}</h3>
+                <span class="reviewer-meta">{review.meta}</span>
+              </div>
+              <span class="review-stars" aria-label="5 stars">★★★★★</span>
+            </div>
+            <blockquote>{review.quote}</blockquote>
+            <div class="review-tags">
+              {review.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

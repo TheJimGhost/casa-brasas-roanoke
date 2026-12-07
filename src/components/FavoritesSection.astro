@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { FAVORITES } from "../data/restaurant";
+---
+
+<section class="section section-cream" id="favorites">
+  <div class="container">
+    <div class="section-header split-header">
+      <div>
+        <span class="eyebrow">Real Food · Real Reviews</span>
+        <h2 class="section-title">What Roanoke Comes Back For</h2>
+      </div>
+      <p class="section-intro">
+        Every plate is cooked to order with bold seasoning, fresh produce, and homemade tortillas — photographed straight from our tables on Hershberger Road.
+      </p>
+    </div>
+
+    <div class="favorites-grid">
+      {
+        FAVORITES.map((dish) => (
+          <article class="fav-card reveal">
+            <div class="fav-media">
+              <Image
+                src={dish.image}
+                alt={dish.alt}
+                widths={[420, 720]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                format="webp"
+                quality={84}
+                loading="lazy"
+              />
+              <span class="fav-price">{dish.price}</span>
+            </div>
+            <div class="fav-body">
+              <span class="fav-tag">{dish.tag}</span>
+              <h3>{dish.title}</h3>
+              <p>{dish.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

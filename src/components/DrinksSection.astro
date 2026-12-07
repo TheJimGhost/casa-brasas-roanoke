@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import { RESTAURANT_IMAGES } from "../data/restaurant";
+---
+
+<section class="section section-cream" id="drinks">
+  <div class="container drinks-grid">
+    <div class="drinks-visual reveal">
+      <div class="margarita-frame">
+        <Image
+          src={RESTAURANT_IMAGES.freshMargarita}
+          alt="Fresh-fruit margarita in a cobalt blue-rimmed glass garnished with salted rim, fresh orange slice, mint, and lime"
+          widths={[480, 800]}
+          sizes="(max-width: 900px) 100vw, 45vw"
+          format="webp"
+          quality={85}
+          loading="lazy"
+        />
+        <div class="margarita-quote">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>"All drinks are made with fresh fruit! You haven't had a margarita until you had one here!"</p>
+          <span>— Tracy Andrews, Local Guide</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="drinks-content reveal">
+      <span class="eyebrow">Full Bar · Real Fresh Fruit</span>
+      <h2 class="section-title">No Neon Mixes. Only Fresh-Squeezed Cantina Craft.</h2>
+      <p class="section-intro">
+        From our famous fresh-squeezed lime &amp; orange margaritas to crisp Mexican draft beers, homemade horchata, and premium tequilas — every pour is crafted to match our kitchen.
+      </p>
+
+      <div class="drink-categories">
+        <div class="drink-box">
+          <h3>Signature &amp; Gluten-Free Margaritas</h3>
+          <p>Fresh Squeezed · Texas Style · Organic Agave · Skinny · Ultimate · Margarona · Tropical · Purple Gecko · Italian Margarita</p>
+          <span class="drink-note">Real fruit flavors: Mango, Strawberry, Peach, Raspberry, &amp; Lime (Frozen or On the Rocks)</span>
+        </div>
+
+        <div class="drink-box">
+          <h3>Cantina Classics &amp; Aguas Frescas</h3>
+          <p>Classic &amp; Fruit Mojitos · House Micheladas · Cantaritos · Daiquiris · Homemade Horchata &amp; Seasonal Aguas Frescas</p>
+        </div>
+
+        <div class="drink-box">
+          <h3>Fine Tequilas &amp; Mexican Cervezas</h3>
+          <p>Don Julio 1942 · Patrón · Casamigos · Herradura · Espolòn · 1800 · Tres Agaves · Modelo Especial · Negra Modelo · Pacifico · Corona · Dos Equis · Victoria</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import { getImage, Image } from "astro:assets";
+import { GALLERY_PHOTOS } from "../data/restaurant";
+
+const preparedPhotos = await Promise.all(
+  GALLERY_PHOTOS.map(async (photo) => {
+    const full = await getImage({
+      src: photo.image,
+      width: 1400,
+      format: "webp",
+      quality: 86,
+    });
+    return {
+      ...photo,
+      lightboxSrc: full.src,
+    };
+  })
+);
+---
+
+<section class="section section-cream" id="gallery">
+  <div class="container">
+    <div class="section-header split-header">
+      <div>
+        <span class="eyebrow">Straight From Our Tables</span>
+        <h2 class="section-title">A Taste of Casa Brasas</h2>
+      </div>
+      <p class="section-intro">
+        Every photograph below comes directly from guests and our kitchen on Google Business Profile. Tap any photo to inspect it up close.
+      </p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      {
+        preparedPhotos.map((photo) => (
+          <button
+            type="button"
+            class:list={["gallery-item", photo.tall && "span-tall"]}
+            data-full={photo.lightboxSrc}
+            data-caption={photo.caption}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              widths={[380, 640]}
+              sizes="(max-width: 768px) 100vw, (max-width: 1120px) 50vw, 25vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+            <span class="gallery-caption">{photo.label}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

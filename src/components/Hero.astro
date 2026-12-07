@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import { RESTAURANT, RESTAURANT_IMAGES } from "../data/restaurant";
+---
+
+<section class="hero">
+  <div class="hero-media">
+    <Image
+      src={RESTAURANT_IMAGES.sizzlingFajitas}
+      alt="Sizzling cast-iron steak fajitas with peppers, onions, Mexican rice, refried beans, and fresh pico de gallo at Casa Brasas"
+      class="hero-img"
+      widths={[768, 1280, 1600]}
+      sizes="100vw"
+      format="webp"
+      quality={84}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge-row">
+      <a href="#reviews" class="rating-pill">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>{RESTAURANT.rating}</strong>
+        <span class="pill-sep">·</span>
+        <span>{RESTAURANT.reviewCount} Google Reviews</span>
+      </a>
+      <span class="identity-pill">Latino-Owned · Roanoke, VA</span>
+    </div>
+
+    <h1 class="hero-title">
+      Authentic Mexican Fire,<br />
+      <em>Made From Scratch</em> on Hershberger.
+    </h1>
+
+    <p class="hero-lead">
+      Hand-pressed tortillas, volcanic-stone molcajetes, sizzling cast-iron fajitas, weekend charcoal-grilled <em>al carbón</em> platters, and margaritas muddled with real fresh fruit.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary btn-lg">Explore Our Menu</a>
+      <a href={RESTAURANT.phoneHref} class="btn btn-outline-light btn-lg">Call {RESTAURANT.phoneDisplay}</a>
+      <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-lg">
+        Directions
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-strip">
+      <div class="strip-item">
+        <span class="strip-label">Location</span>
+        <span class="strip-value">{RESTAURANT.street}, {RESTAURANT.city}, {RESTAURANT.state}</span>
+      </div>
+      <div class="strip-divider" aria-hidden="true"></div>
+      <div class="strip-item">
+        <span class="strip-label">Average Per Guest</span>
+        <span class="strip-value">$10 – $20 · Generous Portions</span>
+      </div>
+      <div class="strip-divider" aria-hidden="true"></div>
+      <div class="strip-item">
+        <span class="strip-label">Ways to Enjoy</span>
+        <span class="strip-value">Dine-In · Patio · Takeout · Catering</span>
+      </div>
+    </div>
+  </div>
+</section>
